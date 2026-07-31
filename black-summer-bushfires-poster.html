@@ -1,0 +1,596 @@
+<title>Black Summer — Australia's 2019–20 Bushfire Season</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root{
+    --char:       #15100D;
+    --char-2:     #1F1712;
+    --char-3:     #0D0A08;
+    --line:       rgba(234,227,216,.12);
+
+    --ash-lt:     #C9C0B4;
+    --ash-mu:     #9C9086;
+
+    --ember:      #E8531E;
+    --ember-deep: #A82A12;
+    --dawn:       #F3A73C;
+    --regrowth:   #8FB24A;
+    --regrowth-dp:#526A20;
+
+    --bone-ash:   #EAE3D8;
+    --bone-dim:   #DDD3C3;
+    --ink-ash:    #241A14;
+    --ink-ash-mu: #5B4C3F;
+
+    --font-display: 'Arial Black', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --font-mono: 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;
+
+    --page-w: 1587px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ font-size: clamp(14.5px, 0.85vw + 8px, 17px); }
+  body{
+    margin:0;
+    background: var(--char-3);
+    display:flex;
+    justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+
+  .poster{
+    width: var(--page-w);
+    max-width:100%;
+    background: var(--char);
+    color: var(--ash-lt);
+    font-family: var(--font-body);
+    position:relative;
+    overflow:hidden;
+  }
+
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color: var(--dawn);
+  }
+  .kicker{
+    font-family: var(--font-display);
+    font-weight:900;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    color: var(--bone-ash);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.35rem);
+    text-wrap:balance;
+    margin:0;
+  }
+  .lede{
+    font-style:italic;
+    color: var(--ash-mu);
+    font-size:1.05rem;
+    line-height:1.5;
+    max-width:64ch;
+  }
+  section{ padding: clamp(1.6rem,4vw,3.2rem) clamp(1.6rem,5vw,4.6rem); }
+
+  /* ================= MASTHEAD ================= */
+  .masthead{
+    background:
+      radial-gradient(120% 160% at 85% -10%, rgba(232,83,30,.16), transparent 55%),
+      var(--char-3);
+    padding: clamp(1.8rem,4vw,3rem) clamp(1.6rem,5vw,4.6rem) 2.2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead-top{
+    display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap;
+    margin-bottom:1.1rem;
+  }
+  .coords{ font-family:var(--font-mono); font-size:.72rem; color:var(--ash-mu); letter-spacing:.06em; }
+
+  h1.title{
+    font-family: var(--font-display);
+    font-weight:900;
+    color: var(--bone-ash);
+    font-size: clamp(3.6rem, 1.6rem + 9.2vw, 9.4rem);
+    line-height:.86;
+    letter-spacing:-.01em;
+    margin:0;
+  }
+  h1.title span{ display:inline-block; transform:scaleX(.88); transform-origin:left; }
+  h1.title .fire{ color:var(--ember); }
+
+  .subhead{
+    font-family: var(--font-body);
+    font-style:italic;
+    color: var(--ash-lt);
+    font-size: clamp(1.1rem, .95rem + .7vw, 1.5rem);
+    max-width:42ch;
+    margin: .6rem 0 1.4rem;
+    text-wrap:balance;
+  }
+
+  .stat-row{
+    display:flex; flex-wrap:wrap; gap:0 2.2rem;
+    border-top:1px solid var(--line);
+    padding-top:.9rem;
+  }
+  .stat-row div{
+    font-family:var(--font-mono); font-size:.74rem; letter-spacing:.05em;
+    color:var(--ash-mu); text-transform:uppercase; white-space:nowrap;
+  }
+  .stat-row strong{ color:var(--bone-ash); font-weight:700; }
+
+  /* ================= HERO ================= */
+  .hero{ padding:0; position:relative; background:var(--char); }
+  .hero svg{ width:100%; height:auto; display:block; }
+  .hero-caption{
+    padding: 1.1rem clamp(1.6rem,5vw,4.6rem) 1.6rem;
+    font-style:italic;
+    color:var(--ash-mu);
+    font-size:1rem;
+    max-width:72ch;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-caption b{ color:var(--ember); font-style:normal; }
+
+  /* ================= SCOREBOARD ================= */
+  .scoreboard{ background:var(--char-2); border-bottom:1px solid var(--line); }
+  .sb-head{ max-width:76ch; margin-bottom:1.6rem; display:flex; flex-direction:column; gap:.6rem; }
+  .sb-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(1rem,2.2vw,1.6rem); }
+  .sb-tile{
+    background:var(--char); border:1px solid var(--line); padding:1.3rem 1.2rem;
+    display:flex; flex-direction:column; gap:.5rem;
+  }
+  .sb-tile .num{
+    font-family:var(--font-mono); font-weight:700; font-variant-numeric:tabular-nums;
+    font-size:clamp(1.8rem,1.3rem+1.6vw,2.5rem); color:var(--ember); line-height:1;
+  }
+  .sb-tile p{ margin:0; font-size:.88rem; line-height:1.5; color:var(--ash-mu); }
+
+  /* ================= MECHANISM / FACTORS ================= */
+  .mechanism{ background:var(--char); }
+  .mech-head{ display:flex; flex-direction:column; gap:.6rem; margin-bottom:1.6rem; max-width:76ch; }
+  .mech-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(1rem,2.4vw,2rem); }
+  .mech-card{
+    background: var(--char-2); border:1px solid var(--line); border-radius:2px;
+    padding:1.3rem 1.2rem 1.5rem; display:flex; flex-direction:column; align-items:center; text-align:center; gap:.7rem;
+  }
+  .mech-card .step-no{
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.14em;
+    color:var(--dawn); text-transform:uppercase;
+  }
+  .mech-card svg{ width:5.4rem; height:5.4rem; }
+  .mech-card h3{
+    font-family:var(--font-display); font-weight:900; text-transform:uppercase;
+    letter-spacing:.03em; font-size:1.05rem; margin:0; color:var(--bone-ash);
+  }
+  .mech-card p{ margin:0; font-size:.92rem; line-height:1.5; color:var(--ash-mu); }
+
+  /* ================= TIMELINE (vertical ember line) ================= */
+  .timeline{ background:var(--char-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .tl-head{ max-width:76ch; margin-bottom:1.8rem; display:flex; flex-direction:column; gap:.6rem; }
+  .tl-body{ display:flex; gap:clamp(2rem,5vw,4.5rem); align-items:flex-start; }
+  .tl-list{ position:relative; margin:0; padding:0 0 0 1.9rem; list-style:none; max-width:64ch; flex:1 1 auto; }
+  .tl-side{
+    flex:0 0 auto; width:15rem; display:flex; flex-direction:column; gap:1.4rem;
+    padding:1.6rem 1.5rem; background:var(--char); border:1px solid var(--line);
+  }
+  .tl-side .big{
+    font-family:var(--font-mono); font-weight:700; color:var(--ember);
+    font-size:3.4rem; line-height:1; font-variant-numeric:tabular-nums;
+  }
+  .tl-side .big-label{
+    font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--ash-mu); margin-top:.4rem; display:block;
+  }
+  .tl-side .divider{ height:1px; background:var(--line); }
+  .tl-side p{ margin:0; font-size:.86rem; line-height:1.55; color:var(--ash-lt); }
+  @media (max-width:900px){ .tl-body{ flex-direction:column; } .tl-side{ width:100%; } }
+  .tl-list::before{
+    content:""; position:absolute; left:.3rem; top:.4rem; bottom:.4rem; width:2px;
+    background:linear-gradient(to bottom, var(--dawn), var(--ember) 55%, var(--ember-deep));
+  }
+  .tl-item{ position:relative; padding-bottom:1.7rem; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-1.9rem; top:.28rem; width:.68rem; height:.68rem;
+    border-radius:50%; background:var(--ember); box-shadow:0 0 0 4px var(--char-2), 0 0 0 5px var(--line);
+  }
+  .tl-item .d{
+    font-family:var(--font-mono); font-weight:700; color:var(--bone-ash); font-size:.92rem;
+    letter-spacing:.03em; margin-bottom:.25rem; text-transform:uppercase;
+  }
+  .tl-item p{ margin:0; font-size:.94rem; line-height:1.55; color:var(--ash-lt); max-width:64ch; }
+
+  /* ================= IMPACT ================= */
+  .impact{ background:var(--char); }
+  .im-head{ max-width:76ch; margin-bottom:1.6rem; display:flex; flex-direction:column; gap:.6rem; }
+  .im-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem; }
+  .im-card{ display:flex; flex-direction:column; gap:.7rem; }
+  .im-card svg{ width:100%; height:4.4rem; }
+  .im-card h4{
+    font-family:var(--font-display); font-weight:900; text-transform:uppercase;
+    font-size:.9rem; letter-spacing:.03em; color:var(--ember); margin:0;
+  }
+  .im-card p{ margin:0; font-size:.86rem; line-height:1.5; color:var(--ash-mu); }
+
+  /* ================= FOOTER / ACTION ================= */
+  .action{
+    background: var(--bone-ash); color: var(--ink-ash);
+    display:grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.6rem,4vw,3rem);
+  }
+  .action .eyebrow{ color:var(--ember-deep); }
+  .action h2{
+    font-family: var(--font-display); font-weight:900; text-transform:uppercase;
+    font-size:clamp(1.5rem,1.1rem+1.4vw,2.1rem); color:var(--ink-ash); margin:.3rem 0 1rem;
+  }
+  .action ol{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.95rem; }
+  .action li{ display:grid; grid-template-columns:1.6rem 1fr; gap:.7rem; font-size:.98rem; line-height:1.5; }
+  .action li .n{ font-family:var(--font-mono); font-weight:700; color:var(--ember-deep); }
+  .action li b{ color:var(--ink-ash); }
+  .action li span.d{ color:var(--ink-ash-mu); }
+
+  .credit-box{
+    background:var(--bone-dim); border:1px solid rgba(36,26,20,.14);
+    padding:1.2rem 1.3rem; display:flex; flex-direction:column; gap:.8rem; align-self:start;
+  }
+  .credit-box .num{ font-family:var(--font-mono); font-size:2.1rem; font-weight:700; color:var(--ember-deep); line-height:1; font-variant-numeric:tabular-nums; }
+  .credit-box .num-label{ font-size:.82rem; color:var(--ink-ash-mu); line-height:1.4; }
+  .sources{
+    font-family:var(--font-mono); font-size:.66rem; color:var(--ink-ash-mu);
+    line-height:1.7; letter-spacing:.01em; border-top:1px solid rgba(36,26,20,.14); padding-top:.8rem;
+  }
+
+  @media (max-width: 760px){
+    .mech-grid{ grid-template-columns:1fr; }
+    .sb-grid{ grid-template-columns:repeat(2,1fr); }
+    .im-grid{ grid-template-columns:repeat(2,1fr); }
+    .action{ grid-template-columns:1fr; }
+  }
+
+  @media print{
+    @page{ size:A2 portrait; margin:0; }
+    html,body{ background:var(--char); }
+    .poster{ width:420mm; max-width:none; }
+    section{ break-inside:avoid; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0D0A08"/>
+      <stop offset="42%" stop-color="#3A150C"/>
+      <stop offset="72%" stop-color="#A82A12"/>
+      <stop offset="100%" stop-color="#E8531E"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F3A73C" stop-opacity=".95"/>
+      <stop offset="55%" stop-color="#E8531E" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#E8531E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- flame -->
+    <g id="flame">
+      <path d="M50,2 C70,26 78,46 64,64 C70,52 62,42 54,40 C58,54 44,64 30,58 C16,52 14,36 24,22 C20,34 26,42 34,40 C26,26 36,8 50,2 Z"/>
+    </g>
+
+    <!-- eucalypt (state-driven via CSS vars: --trunk-fill, --canopy-fill, --canopy-opacity, --tuft-opacity) -->
+    <g id="gumtree">
+      <path style="fill:var(--trunk-fill,#0B0807)" d="M46,100 C44,74 42,50 48,30 C50,24 54,24 56,30 C60,50 58,74 58,100 Z"/>
+      <g style="fill:var(--canopy-fill,none); opacity:var(--canopy-opacity,0);">
+        <ellipse cx="40" cy="22" rx="16" ry="8" transform="rotate(-18,40,22)"/>
+        <ellipse cx="58" cy="14" rx="18" ry="8" transform="rotate(8,58,14)"/>
+        <ellipse cx="72" cy="26" rx="15" ry="7" transform="rotate(22,72,26)"/>
+        <ellipse cx="54" cy="30" rx="14" ry="7" transform="rotate(-4,54,30)"/>
+      </g>
+      <g style="fill:var(--regrowth); opacity:var(--tuft-opacity,0);">
+        <circle cx="47" cy="46" r="4"/><circle cx="57" cy="58" r="3.6"/>
+        <circle cx="46" cy="68" r="4"/><circle cx="58" cy="78" r="3.4"/>
+        <circle cx="48" cy="90" r="3.6"/>
+      </g>
+    </g>
+
+    <!-- koala -->
+    <g id="koala">
+      <circle class="fig" cx="30" cy="26" r="15"/>
+      <circle class="fig" cx="14" cy="14" r="8"/>
+      <circle class="fig" cx="46" cy="14" r="8"/>
+      <path class="fig" d="M12,40 C6,54 8,72 20,80 C34,88 50,84 56,70 C60,58 56,44 44,38 C40,50 22,50 12,40 Z"/>
+    </g>
+
+    <!-- kangaroo -->
+    <g id="roo">
+      <!-- tail, trailing to the ground -->
+      <path class="fig" d="M34,74 C20,78 8,88 4,100 L14,100 C20,90 28,82 40,76 Z"/>
+      <!-- body, upright haunches tapering to shoulders -->
+      <path class="fig" d="M40,76 C26,64 22,44 32,28 C38,18 50,12 60,15 C68,17 71,25 66,32 C61,28 53,27 47,32 C40,38 38,48 43,58 C47,66 48,72 44,78 C42,80 41,79 40,76 Z"/>
+      <!-- head + single ear -->
+      <circle class="fig" cx="63" cy="18" r="9"/>
+      <path class="fig" d="M67,10 L76,-3 L69,12 Z"/>
+      <!-- front paw -->
+      <path class="fig" d="M47,50 C43,57 42,65 45,71 L51,71 C49,64 50,57 53,51 Z"/>
+      <!-- hind foot, planted forward -->
+      <path class="fig" d="M40,76 C50,79 63,79 74,74 C77,80 73,87 63,90 C50,93 39,88 35,81 Z"/>
+    </g>
+
+    <!-- house / roof -->
+    <g id="house">
+      <path class="fig" d="M40,4 L78,34 L70,34 L70,72 L10,72 L10,34 L2,34 Z"/>
+      <rect x="34" y="48" width="12" height="24" fill="var(--char-2)"/>
+    </g>
+
+    <!-- cracked ground / drought -->
+    <g id="drought">
+      <circle cx="50" cy="24" r="14" fill="var(--dawn)"/>
+      <g stroke="var(--dawn)" stroke-width="3" stroke-linecap="round">
+        <line x1="50" y1="2" x2="50" y2="-6"/>
+        <line x1="68" y1="10" x2="74" y2="4"/>
+        <line x1="26" y1="10" x2="20" y2="4"/>
+      </g>
+      <path d="M4,78 L96,78 L96,70 L4,70 Z" fill="var(--ash-mu)" opacity=".3"/>
+      <g stroke="var(--char-3)" stroke-width="2.4" fill="none" stroke-linecap="round">
+        <path d="M20,70 L28,86 L20,98"/>
+        <path d="M46,70 L40,84 L48,98"/>
+        <path d="M72,70 L80,84 L74,98"/>
+      </g>
+    </g>
+
+    <!-- thermometer -->
+    <g id="thermo">
+      <path class="fig" d="M42,10 C42,4 48,0 54,0 C60,0 66,4 66,10 L66,60 C72,64 76,72 76,80 C76,94 66,102 54,102 C42,102 32,94 32,80 C32,72 36,64 42,60 Z"/>
+      <circle cx="54" cy="80" r="14" fill="var(--char)"/>
+      <rect x="48" y="16" width="12" height="56" fill="var(--char)"/>
+      <circle cx="54" cy="80" r="9" fill="var(--ember)"/>
+      <rect x="50" y="26" width="8" height="48" fill="var(--ember)"/>
+    </g>
+
+    <!-- hourglass (extended season) -->
+    <g id="hourglass">
+      <path class="fig" d="M14,4 L86,4 L86,16 L54,50 L86,84 L86,96 L14,96 L14,84 L46,50 L14,16 Z"/>
+      <path d="M24,14 L76,14 L54,44 Z" fill="var(--ember)"/>
+      <path d="M24,86 L76,86 L54,58 Z" fill="var(--ember)"/>
+    </g>
+
+    <!-- pier -->
+    <g id="pier">
+      <path class="fig" d="M0,10 L140,0 L140,8 L0,18 Z"/>
+      <rect class="fig" x="10" y="16" width="4" height="20"/>
+      <rect class="fig" x="50" y="14" width="4" height="20"/>
+      <rect class="fig" x="90" y="12" width="4" height="20"/>
+      <rect class="fig" x="126" y="8" width="4" height="20"/>
+    </g>
+    <g id="boat">
+      <path class="fig" d="M0,14 C10,22 40,22 50,14 L44,20 C36,26 14,26 6,20 Z"/>
+      <line x1="25" y1="14" x2="25" y2="0" stroke-width="2"/>
+      <path d="M26,1 L40,10 L26,10 Z"/>
+    </g>
+  </defs>
+</svg>
+
+<main class="poster">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="eyebrow">Australia's worst fire season on record &nbsp;·&nbsp; September 2019 – March 2020</span>
+      <span class="coords">NSW &nbsp;·&nbsp; VIC &nbsp;·&nbsp; SA &nbsp;·&nbsp; QLD &nbsp;·&nbsp; WA</span>
+    </div>
+    <h1 class="title"><span>BLACK <span class="fire">SUMMER</span></span></h1>
+    <p class="subhead">How the driest, hottest year on record turned into a continent-scale catastrophe.</p>
+    <div class="stat-row">
+      <div><strong>24M+ HA</strong> burnt</div>
+      <div><strong>33</strong> lives lost</div>
+      <div><strong>3,000+</strong> homes destroyed</div>
+      <div>Declared over <strong>31 Mar 2020</strong></div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <svg viewBox="0 0 1200 460" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1200" height="460" fill="url(#skyFade)"/>
+      <circle cx="860" cy="130" r="130" fill="url(#sunGlow)"/>
+      <circle cx="860" cy="130" r="42" fill="var(--dawn)" opacity=".85"/>
+
+      <!-- distant ridge (low, flat — leaves the sky open for tree silhouettes) -->
+      <path d="M0,378 C200,360 400,372 600,378 C800,384 1000,368 1200,376 L1200,460 L0,460 Z" fill="var(--char-2)" opacity=".9"/>
+      <!-- near ridge -->
+      <path d="M0,404 C220,392 440,400 660,406 C860,412 1040,398 1200,404 L1200,460 L0,460 Z" fill="var(--char)"/>
+
+      <!-- pier + boats referencing the Mallacoota evacuation -->
+      <use href="#pier" x="900" y="382" width="150" height="26" fill="var(--char-3)" opacity=".9"/>
+      <use href="#boat" x="940" y="388" width="46" height="20" fill="var(--char-3)" stroke="var(--char-3)" opacity=".85"/>
+      <use href="#boat" x="1000" y="392" width="36" height="16" fill="var(--char-3)" opacity=".7"/>
+
+      <!-- fleeing wildlife, small and quiet -->
+      <use href="#roo" x="190" y="342" width="46" height="58" fill="var(--char-3)" opacity=".6"/>
+      <use href="#koala" x="330" y="374" width="30" height="26" fill="var(--char-3)" opacity=".55"/>
+
+      <!-- burnt eucalypt row — silhouetted against the ember sky above the ridge -->
+      <g style="--trunk-fill:var(--char-3); --canopy-fill:var(--char-3); --canopy-opacity:1; --tuft-opacity:0;">
+        <use href="#gumtree" x="20"   y="200" width="112" height="200"/>
+        <use href="#gumtree" x="150"  y="225" width="96"  height="175"/>
+        <use href="#gumtree" x="255"  y="190" width="116" height="210"/>
+        <use href="#gumtree" x="385"  y="230" width="94"  height="170"/>
+        <use href="#gumtree" x="490"  y="205" width="108" height="195"/>
+        <use href="#gumtree" x="610"  y="220" width="100" height="180"/>
+        <use href="#gumtree" x="720"  y="195" width="113" height="205"/>
+        <use href="#gumtree" x="1080" y="205" width="108" height="195"/>
+        <use href="#gumtree" x="1160" y="225" width="96"  height="175"/>
+      </g>
+
+      <!-- embers -->
+      <g fill="var(--ember)" opacity=".85">
+        <circle cx="120" cy="260" r="2.4"/><circle cx="260" cy="230" r="2"/><circle cx="410" cy="248" r="2.6"/>
+        <circle cx="560" cy="222" r="2"/><circle cx="680" cy="252" r="2.4"/><circle cx="180" cy="200" r="1.8"/>
+        <circle cx="340" cy="190" r="2"/><circle cx="500" cy="170" r="1.8"/><circle cx="780" cy="235" r="2.2"/>
+      </g>
+      <use href="#flame" x="70" y="386" width="20" height="20" fill="var(--ember)"/>
+      <use href="#flame" x="440" y="390" width="16" height="16" fill="var(--dawn)"/>
+      <use href="#flame" x="660" y="386" width="18" height="18" fill="var(--ember)"/>
+    </svg>
+    <p class="hero-caption">At Mallacoota on New Year's Eve 2019, the midday sky turned the colour of blood and ash — thousands sheltered on the beach as Navy ships stood by offshore. <b>It was one moment in a fire season that burned across an entire continent.</b></p>
+  </div>
+
+  <!-- ============ SCOREBOARD ============ -->
+  <section class="scoreboard">
+    <div class="sb-head">
+      <span class="eyebrow">The scale of it</span>
+      <h2 class="kicker">A continent on fire</h2>
+    </div>
+    <div class="sb-grid">
+      <div class="sb-tile">
+        <div class="num">24M+ ha</div>
+        <p>burnt across the continent — an area larger than the United Kingdom.</p>
+      </div>
+      <div class="sb-tile">
+        <div class="num">33</div>
+        <p>lives lost directly; an estimated 445 more deaths linked to smoke exposure nationwide.</p>
+      </div>
+      <div class="sb-tile">
+        <div class="num">3,000+</div>
+        <p>homes destroyed, from Kangaroo Island to the New South Wales South Coast.</p>
+      </div>
+      <div class="sb-tile">
+        <div class="num">~3bn</div>
+        <p>animals killed or displaced nationwide, per a WWF-commissioned University of Sydney study.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MECHANISM / FACTORS ============ -->
+  <section class="mechanism">
+    <div class="mech-head">
+      <span class="eyebrow">The conditions</span>
+      <h2 class="kicker">Why this season was different</h2>
+      <p class="lede">Bushfire is part of the Australian landscape. 2019–20 was different in scale, timing and intensity — three conditions stacked on top of one another.</p>
+    </div>
+    <div class="mech-grid">
+      <div class="mech-card">
+        <span class="step-no">Condition one</span>
+        <svg viewBox="-4 -10 108 112"><use href="#drought"/></svg>
+        <h3>Record drought</h3>
+        <p>2017–2019 was the driest period on record across much of eastern Australia, leaving forests critically dry.</p>
+      </div>
+      <div class="mech-card">
+        <span class="step-no">Condition two</span>
+        <svg viewBox="24 -4 60 112"><use href="#thermo" fill="var(--bone-ash)"/></svg>
+        <h3>Record heat</h3>
+        <p>2019 was Australia's hottest year on record; that December set the hottest average nationwide day ever measured.</p>
+      </div>
+      <div class="mech-card">
+        <span class="step-no">Condition three</span>
+        <svg viewBox="4 -4 92 108"><use href="#hourglass" fill="var(--bone-ash)"/></svg>
+        <h3>An early, long season</h3>
+        <p>Fires broke out in June 2019 — months before the usual peak — and the season ran nearly ten months before it was declared over.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE ============ -->
+  <section class="timeline">
+    <div class="tl-head">
+      <span class="eyebrow">How it unfolded</span>
+      <h2 class="kicker">Ten months, one fire season</h2>
+    </div>
+    <div class="tl-body">
+      <ol class="tl-list">
+        <li class="tl-item">
+          <div class="d">June – July 2019</div>
+          <p>Fires break out early in Queensland and northern New South Wales, months ahead of the normal season, as drought deepens.</p>
+        </li>
+        <li class="tl-item">
+          <div class="d">11 November 2019</div>
+          <p>New South Wales declares a state of emergency; Greater Sydney receives its first-ever "catastrophic" fire danger rating.</p>
+        </li>
+        <li class="tl-item">
+          <div class="d">30–31 December 2019</div>
+          <p>Mega-fires merge across the NSW–Victoria border. Thousands evacuate the coast on New Year's Eve as the sky turns black, then red.</p>
+        </li>
+        <li class="tl-item">
+          <div class="d">4 January 2020</div>
+          <p>Mallacoota's sky turns blood-red at midday. Days later, Canberra records the worst air quality of any major city in the world.</p>
+        </li>
+        <li class="tl-item">
+          <div class="d">February 2020</div>
+          <p>Heavy rain finally helps crews gain the upper hand across the fire grounds, after nearly eight months alight.</p>
+        </li>
+        <li class="tl-item">
+          <div class="d">31 March 2020</div>
+          <p>The 2019–20 bushfire season is officially declared over.</p>
+        </li>
+      </ol>
+      <aside class="tl-side">
+        <div>
+          <div class="big">10</div>
+          <span class="big-label">months alight</span>
+        </div>
+        <div class="divider"></div>
+        <p>From the first early fires in Queensland's winter to the season's official end — longer than any bushfire season before it.</p>
+        <div class="divider"></div>
+        <div>
+          <div class="big" style="font-size:2.2rem;">9</div>
+          <span class="big-label">firefighters lost</span>
+        </div>
+        <p>Of the 33 lives lost, nine were firefighters — volunteer and career alike.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT ============ -->
+  <section class="impact">
+    <div class="im-head">
+      <span class="eyebrow">What burned</span>
+      <h2 class="kicker">Communities, wildlife, and forest alike</h2>
+    </div>
+    <div class="im-grid">
+      <div class="im-card">
+        <svg viewBox="0 0 60 88"><use href="#koala" fill="var(--bone-ash)"/></svg>
+        <h4>Koalas</h4>
+        <p>An estimated 60,000 koalas were killed, injured, or displaced; some regional populations may never fully recover.</p>
+      </div>
+      <div class="im-card">
+        <svg viewBox="-8 -8 92 112"><use href="#roo" fill="var(--bone-ash)"/></svg>
+        <h4>Kangaroo Island</h4>
+        <p>A large part of this wildlife sanctuary — including most of Flinders Chase National Park — burned in a single week.</p>
+      </div>
+      <div class="im-card">
+        <svg viewBox="0 0 80 76"><use href="#house" fill="var(--bone-ash)"/></svg>
+        <h4>Regional towns</h4>
+        <p>Communities from Cobargo to Mallacoota lost homes, livelihoods, and in some cases entire main streets.</p>
+      </div>
+      <div class="im-card">
+        <svg viewBox="30 16 40 90" style="--trunk-fill:#6B5744; --canopy-opacity:0; --tuft-opacity:1;"><use href="#gumtree"/></svg>
+        <h4>The forest itself</h4>
+        <p>Eucalypts are built to burn and resprout — but back-to-back mega-fires now test even that resilience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTION / FOOTER ============ -->
+  <footer class="action">
+    <div>
+      <span class="eyebrow">After the ashes</span>
+      <h2>What helps next time</h2>
+      <ol>
+        <li><span class="n">01</span><span><b>Cut greenhouse gas emissions.</b> <span class="d">The clearest lever for shorter, less extreme fire seasons over time.</span></span></li>
+        <li><span class="n">02</span><span><b>Know your risk.</b> <span class="d">Check your state's fire danger ratings and keep a bushfire survival plan ready before summer.</span></span></li>
+        <li><span class="n">03</span><span><b>Back cultural burning.</b> <span class="d">Traditional Aboriginal fire management, now increasingly recognised, reduces fuel loads before catastrophic days arrive.</span></span></li>
+      </ol>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <div class="credit-box">
+        <div class="num">24M+ ha</div>
+        <div class="num-label">burnt nationwide in 2019–20 — an area larger than the United Kingdom, per official state and federal fire agency data.</div>
+      </div>
+      <div class="sources">
+        SOURCES — 2019–20 Australian bushfire season (Wikipedia, aggregating official agency data) · WWF Australia &amp; University of Sydney (2020) · Climate Council · NSW &amp; Victorian bushfire inquiries.<br/>
+        Poster prepared for educational use — not for navigation or scientific citation.
+      </div>
+    </div>
+  </footer>
+
+</main>
