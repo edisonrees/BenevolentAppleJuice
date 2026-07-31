@@ -1,0 +1,531 @@
+<title>Ningaloo — A Reef Losing Its Colour</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root{
+    --ink-deep:   #061A1D;
+    --ground:     #0D3B42;
+    --ground-2:   #123F47;
+    --ground-3:   #0A2E34;
+    --current:    #1E6E78;
+    --current-lo: #2C7E86;
+    --bone:       #F1F3EC;
+    --bone-dim:   #E2E6D9;
+    --ink-bone:   #0B2A2E;
+    --ink-bone-mu:#3D5C58;
+    --text:       #E9EFEA;
+    --text-mute:  #A9C2BD;
+    --coral:      #F0684A;
+    --coral-soft: #FF9478;
+    --dune:       #E3A15A;
+    --dune-deep:  #B9723A;
+    --sev-low:    #A66A3C;
+    --sev-mid:    #C97A3D;
+    --sev-high:   #F0954A;
+
+    --font-display: 'Arial Black', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+    --font-mono: 'SF Mono', 'Cascadia Code', Consolas, 'Liberation Mono', Menlo, monospace;
+
+    --page-w: 1587px;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ font-size: clamp(14.5px, 0.85vw + 8px, 17px); }
+  body{
+    margin:0;
+    background: var(--ground-3);
+    display:flex;
+    justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+
+  .poster{
+    width: var(--page-w);
+    max-width:100%;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-body);
+    position:relative;
+    overflow:hidden;
+  }
+
+  /* ---------- shared type helpers ---------- */
+  .eyebrow{
+    font-family: var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color: var(--dune);
+  }
+  .kicker{
+    font-family: var(--font-display);
+    font-weight:900;
+    letter-spacing:.02em;
+    text-transform:uppercase;
+    color: var(--bone);
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.35rem);
+    text-wrap:balance;
+    margin:0;
+  }
+  .lede{
+    font-style:italic;
+    color: var(--text-mute);
+    font-size:1.05rem;
+    line-height:1.5;
+    max-width:62ch;
+  }
+  section{ padding: clamp(1.6rem,4vw,3.2rem) clamp(1.6rem,5vw,4.6rem); }
+
+  /* ================= MASTHEAD ================= */
+  .masthead{
+    background:
+      radial-gradient(120% 160% at 12% -10%, rgba(227,161,90,.20), transparent 55%),
+      var(--ink-deep);
+    padding: clamp(1.8rem,4vw,3rem) clamp(1.6rem,5vw,4.6rem) 2.2rem;
+    border-bottom: 1px solid rgba(241,243,236,.12);
+  }
+  .masthead-top{
+    display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap;
+    margin-bottom:1.1rem;
+  }
+  .masthead-top .eyebrow{ color:var(--dune); }
+  .coords{ font-family:var(--font-mono); font-size:.72rem; color:var(--text-mute); letter-spacing:.06em; }
+
+  h1.title{
+    font-family: var(--font-display);
+    font-weight:900;
+    color: var(--bone);
+    font-size: clamp(4.8rem, 2.4rem + 11vw, 11.5rem);
+    line-height:.86;
+    letter-spacing:-.01em;
+    margin:0;
+    transform-origin:left center;
+  }
+  h1.title span{ display:inline-block; transform:scaleX(.86); transform-origin:left; }
+  h1.title .g{ color:var(--coral); }
+
+  .subhead{
+    font-family: var(--font-body);
+    font-style:italic;
+    color: var(--text);
+    font-size: clamp(1.15rem, .95rem + .8vw, 1.6rem);
+    max-width:38ch;
+    margin: .6rem 0 1.4rem;
+    text-wrap:balance;
+  }
+
+  .stat-row{
+    display:flex; flex-wrap:wrap; gap:0 2.2rem;
+    border-top:1px solid rgba(241,243,236,.18);
+    padding-top:.9rem;
+  }
+  .stat-row div{
+    font-family:var(--font-mono); font-size:.74rem; letter-spacing:.05em;
+    color:var(--text-mute); text-transform:uppercase; white-space:nowrap;
+  }
+  .stat-row strong{ color:var(--bone); font-weight:700; }
+
+  /* ================= HERO ================= */
+  .hero{ padding:0; position:relative; background:var(--ground); }
+  .hero svg{ width:100%; height:auto; display:block; }
+  .hero-caption{
+    padding: 1.1rem clamp(1.6rem,5vw,4.6rem) 1.6rem;
+    font-style:italic;
+    color:var(--text-mute);
+    font-size:1rem;
+    max-width:70ch;
+    border-bottom:1px solid rgba(241,243,236,.1);
+  }
+  .hero-caption b{ color:var(--coral-soft); font-style:normal; }
+
+  /* ================= MECHANISM ================= */
+  .mechanism{ background:var(--ground); }
+  .mech-head{ display:flex; flex-direction:column; gap:.6rem; margin-bottom:1.6rem; max-width:76ch; }
+
+  .mech-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1rem,2.4vw,2rem);
+  }
+  .mech-card{
+    background: var(--ground-2);
+    border:1px solid rgba(241,243,236,.1);
+    border-radius:2px;
+    padding:1.3rem 1.2rem 1.5rem;
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:.7rem;
+  }
+  .mech-card .step-no{
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.14em;
+    color:var(--dune); text-transform:uppercase;
+  }
+  .mech-card svg{ width:6.4rem; height:6.4rem; }
+  .mech-card h3{
+    font-family:var(--font-display); font-weight:900; text-transform:uppercase;
+    letter-spacing:.03em; font-size:1.05rem; margin:0; color:var(--bone);
+  }
+  .mech-card p{ margin:0; font-size:.92rem; line-height:1.5; color:var(--text-mute); }
+  .mech-card.stage-3 h3{ color:var(--coral-soft); }
+
+  /* polyp stage styling — custom properties inherit through <use> shadow content;
+     class selectors do not reliably cross that boundary, so parts read their
+     paint from these variables via inline style instead of a class rule. */
+  .polyp{
+    --tentacle-fill: var(--coral);
+    --tentacle-stroke: none;
+    --body-fill: var(--ground-3);
+    --algae-opacity: 1;
+    --heat-opacity: 0;
+  }
+  .stage-2 .polyp{ --tentacle-fill: var(--sev-mid); --algae-opacity: .4; --heat-opacity: 1; }
+  .stage-3 .polyp{ --tentacle-fill: none; --tentacle-stroke: var(--bone); --body-fill: none; --algae-opacity: 0; }
+
+  /* ================= TIMELINE / CHART ================= */
+  .timeline{ background:var(--ground-3); border-top:1px solid rgba(241,243,236,.1); border-bottom:1px solid rgba(241,243,236,.1); }
+  .tl-head{ max-width:76ch; margin-bottom:1.7rem; display:flex; flex-direction:column; gap:.6rem; }
+
+  .chart{ display:flex; flex-direction:column; gap:1.15rem; }
+  .bar-row{ display:grid; grid-template-columns: 8.5rem 1fr; gap: 1.1rem; align-items:center; }
+  .bar-row .yr{
+    font-family:var(--font-mono); color:var(--bone); font-size:1.05rem; font-weight:700;
+    font-variant-numeric: tabular-nums;
+  }
+  .bar-row .yr small{ display:block; font-family:var(--font-mono); font-weight:400; font-size:.66rem; letter-spacing:.1em; color:var(--text-mute); text-transform:uppercase; margin-top:.15rem; }
+  .bar-track{ position:relative; }
+  .bar{
+    height:2.5rem; border-radius:1px;
+    display:flex; align-items:center;
+    padding:0 .9rem;
+    font-family:var(--font-mono); font-weight:700; font-size:.78rem; letter-spacing:.04em;
+    color:var(--ink-deep);
+    text-transform:uppercase;
+    box-shadow: inset 0 0 0 1px rgba(6,26,29,.18);
+  }
+  .bar.low{ width:34%; background:var(--sev-low); }
+  .bar.mid{ width:60%; background:var(--sev-mid); }
+  .bar.high{ width:92%; background:var(--sev-high); color:var(--ink-deep); }
+  .bar-note{
+    margin:.55rem 0 0; font-size:.92rem; line-height:1.5; color:var(--text-mute); max-width:68ch;
+  }
+  .tl-foot{
+    margin-top:1.6rem; padding-top:1.1rem; border-top:1px dashed rgba(241,243,236,.18);
+    font-size:.88rem; color:var(--text-mute); max-width:76ch; line-height:1.55;
+  }
+  .tl-foot b{ color:var(--dune); font-weight:700; }
+
+  /* ================= SPECIES ================= */
+  .species{ background:var(--ground); }
+  .sp-head{ max-width:76ch; margin-bottom:1.6rem; display:flex; flex-direction:column; gap:.6rem; }
+  .sp-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1.4rem;
+  }
+  .sp-card{ display:flex; flex-direction:column; gap:.7rem; }
+  .sp-card svg{ width:100%; height:4.6rem; }
+  .sp-card svg .fig{ fill:var(--bone); }
+  .sp-card h4{
+    font-family:var(--font-display); font-weight:900; text-transform:uppercase;
+    font-size:.92rem; letter-spacing:.03em; color:var(--coral-soft); margin:0;
+  }
+  .sp-card p{ margin:0; font-size:.86rem; line-height:1.5; color:var(--text-mute); }
+
+  /* ================= FOOTER / ACTION ================= */
+  .action{
+    background: var(--bone);
+    color: var(--ink-bone);
+    display:grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.6rem,4vw,3rem);
+  }
+  .action .eyebrow{ color:var(--dune-deep); }
+  .action h2{
+    font-family:var(--font-display); font-weight:900; text-transform:uppercase;
+    font-size:clamp(1.5rem,1.1rem+1.4vw,2.1rem); color:var(--ink-bone); margin:.3rem 0 1rem;
+  }
+  .action ol{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:.95rem; }
+  .action li{ display:grid; grid-template-columns:1.6rem 1fr; gap:.7rem; font-size:.98rem; line-height:1.5; }
+  .action li .n{ font-family:var(--font-mono); font-weight:700; color:var(--coral); }
+  .action li b{ color:var(--ink-bone); }
+  .action li span.d{ color:var(--ink-bone-mu); }
+
+  .credit-box{
+    background:var(--bone-dim); border:1px solid rgba(11,42,46,.14);
+    padding:1.2rem 1.3rem; display:flex; flex-direction:column; gap:.8rem; align-self:start;
+  }
+  .credit-box .num{ font-family:var(--font-mono); font-size:2.1rem; font-weight:700; color:var(--coral); line-height:1; font-variant-numeric:tabular-nums; }
+  .credit-box .num-label{ font-size:.82rem; color:var(--ink-bone-mu); line-height:1.4; }
+  .sources{
+    font-family:var(--font-mono); font-size:.66rem; color:var(--ink-bone-mu);
+    line-height:1.7; letter-spacing:.01em; border-top:1px solid rgba(11,42,46,.14); padding-top:.8rem;
+  }
+
+  @media (max-width: 760px){
+    .mech-grid{ grid-template-columns:1fr; }
+    .sp-grid{ grid-template-columns:repeat(2,1fr); }
+    .action{ grid-template-columns:1fr; }
+    .bar-row{ grid-template-columns:1fr; gap:.4rem; }
+  }
+
+  @media print{
+    @page{ size:A2 portrait; margin:0; }
+    html,body{ background:var(--ground); }
+    .poster{ width:420mm; max-width:none; }
+    section{ break-inside:avoid; }
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="reefFade" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="1140" y2="0">
+      <stop offset="0%" stop-color="#F0684A"/>
+      <stop offset="55%" stop-color="#E39A6E"/>
+      <stop offset="100%" stop-color="#F1F3EC"/>
+    </linearGradient>
+    <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A2E34"/>
+      <stop offset="100%" stop-color="#123F47"/>
+    </linearGradient>
+
+    <!-- whale shark -->
+    <g id="whaleshark">
+      <path class="fig" d="M0,26 C22,4 96,-2 168,7 C206,12 244,20 258,26
+        C244,32 206,40 168,45 C96,54 22,48 0,26 Z"/>
+      <path class="fig" d="M244,10 L286,26 L244,42 C252,34 252,18 244,10 Z"/>
+      <path class="fig" d="M120,-2 L138,10 L106,14 Z"/>
+      <path class="fig" d="M96,44 L118,58 L84,52 Z" opacity=".9"/>
+      <g fill="#0D3B42" opacity=".55">
+        <circle cx="60" cy="16" r="2.6"/><circle cx="82" cy="10" r="2.2"/><circle cx="104" cy="14" r="2.6"/>
+        <circle cx="70" cy="28" r="2.2"/><circle cx="94" cy="30" r="2.6"/><circle cx="118" cy="24" r="2.2"/>
+        <circle cx="140" cy="14" r="2.6"/><circle cx="150" cy="30" r="2.2"/><circle cx="170" cy="20" r="2.6"/>
+        <circle cx="190" cy="14" r="2.2"/><circle cx="200" cy="30" r="2.4"/>
+      </g>
+    </g>
+
+    <!-- manta ray -->
+    <g id="manta">
+      <path class="fig" d="M70,0 C40,10 6,26 0,34 C22,40 46,36 70,26
+        C94,36 118,40 140,34 C134,26 100,10 70,0 Z"/>
+      <path class="fig" d="M66,26 C64,44 62,58 58,66 L74,66 C71,58 70,44 74,26 Z"/>
+    </g>
+
+    <!-- turtle -->
+    <g id="turtle">
+      <path class="fig" d="M8,20 C4,4 20,-6 38,-6 C56,-6 70,4 70,20 C70,36 56,46 38,46 C20,46 4,36 8,20 Z"/>
+      <path class="fig" d="M4,14 C-8,10 -12,0 -8,-6 C0,0 4,8 8,14 Z"/>
+      <path class="fig" d="M10,32 C0,40 -10,40 -14,34 C-6,30 2,28 10,26 Z"/>
+      <path class="fig" d="M62,32 C72,40 82,38 84,32 C76,28 68,28 62,26 Z"/>
+      <path class="fig" d="M62,8 C72,2 82,2 84,8 C76,12 68,12 62,14 Z"/>
+    </g>
+
+    <!-- reef fan -->
+    <g id="coralfan">
+      <path d="M20,60 C10,44 10,24 20,8 C24,24 24,44 20,60 Z"/>
+      <path d="M20,52 C6,42 -4,26 0,12 C10,24 16,38 20,52 Z"/>
+      <path d="M20,52 C34,42 44,26 40,12 C30,24 24,38 20,52 Z"/>
+    </g>
+
+    <!-- coral polyp icon (mechanism): top-down anemone/polyp, 10 tentacles in full radial symmetry -->
+    <g id="polypIcon">
+      <g style="fill:var(--tentacle-fill); stroke:var(--tentacle-stroke); stroke-width:2;">
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(0,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(36,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(72,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(108,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(144,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(180,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(216,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(252,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(288,50,50)"/>
+        <path d="M50,50 C56,50 60,32 50,4 C40,32 44,50 50,50 Z" transform="rotate(324,50,50)"/>
+      </g>
+      <circle cx="50" cy="50" r="17" style="fill:var(--body-fill); stroke:var(--bone); stroke-width:2;"/>
+      <g style="fill:var(--dune); opacity:var(--algae-opacity);">
+        <circle cx="50" cy="50" r="3.4"/>
+        <circle cx="42" cy="44" r="2.8"/><circle cx="58" cy="44" r="2.8"/>
+        <circle cx="42" cy="57" r="2.8"/><circle cx="58" cy="57" r="2.8"/>
+        <circle cx="50" cy="61" r="2.8"/><circle cx="50" cy="39" r="2.8"/>
+      </g>
+      <g style="opacity:var(--heat-opacity); stroke:var(--coral-soft); stroke-width:2; fill:none; stroke-linecap:round;">
+        <path d="M8,26 C2,18 8,12 4,2"/>
+        <path d="M92,26 C98,18 92,12 96,2"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<main class="poster">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <span class="eyebrow">World Heritage fringing reef &nbsp;·&nbsp; North West Cape, Western Australia</span>
+      <span class="coords">22.7°S&nbsp; 113.7°E</span>
+    </div>
+    <h1 class="title"><span>NINGALOO</span></h1>
+    <p class="subhead">A reef losing its colour — coral bleaching on Australia's remote north-west coast.</p>
+    <div class="stat-row">
+      <div><strong>260&nbsp;km</strong> reef</div>
+      <div>World Heritage since <strong>2011</strong></div>
+      <div>One of the <strong>longest fringing reefs</strong> on Earth</div>
+      <div>Bleaching event <strong>2024–25</strong></div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <svg viewBox="0 0 1200 460" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="1200" height="460" fill="url(#skyFade)"/>
+      <!-- sun -->
+      <circle cx="185" cy="95" r="46" fill="var(--dune)"/>
+      <g stroke="var(--dune)" stroke-width="4" stroke-linecap="round" opacity=".8">
+        <line x1="185" y1="18" x2="185" y2="0"/>
+        <line x1="255" y1="42" x2="268" y2="30"/>
+        <line x1="285" y1="95" x2="304" y2="95"/>
+      </g>
+      <!-- dune -->
+      <path d="M0,220 C120,150 260,140 380,190 C440,214 470,230 520,236 L520,460 L0,460 Z" fill="var(--dune-deep)"/>
+      <path d="M0,260 C90,210 200,205 300,240 C350,258 380,266 420,268 L420,460 L0,460 Z" fill="#9C5A2E"/>
+      <!-- sea -->
+      <path d="M420,268 C520,236 640,230 760,250 C900,274 1040,262 1200,236 L1200,460 L420,460 Z" fill="var(--current)" opacity=".9"/>
+      <path d="M0,460 L1200,460 L1200,300 C1040,326 900,338 760,314 C640,294 520,300 420,332 C300,364 150,360 0,332 Z" fill="var(--ground-3)"/>
+
+      <!-- reef line (bleaching gradient thesis strip) -->
+      <g>
+        <use href="#coralfan" x="60"  y="330" width="46" height="70" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="150" y="345" width="36" height="55" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="230" y="335" width="50" height="75" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="330" y="350" width="34" height="52" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="410" y="338" width="44" height="66" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="500" y="352" width="38" height="58" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="580" y="336" width="48" height="72" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="670" y="350" width="34" height="52" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="750" y="340" width="44" height="66" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="840" y="352" width="36" height="55" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="920" y="338" width="46" height="70" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="1010" y="350" width="34" height="52" fill="url(#reefFade)"/>
+        <use href="#coralfan" x="1080" y="336" width="46" height="70" fill="url(#reefFade)"/>
+      </g>
+
+      <!-- swimmers -->
+      <use href="#whaleshark" x="560" y="120" width="290" height="60" fill="var(--current-lo)" opacity="1"/>
+      <use href="#manta" x="880" y="70" width="150" height="70" fill="var(--current-lo)" opacity=".75"/>
+      <use href="#turtle" x="650" y="286" width="58" height="44" fill="var(--current-lo)" opacity=".38"/>
+      <use href="#turtle" x="1040" y="228" width="44" height="34" fill="var(--current-lo)" opacity=".28"/>
+    </svg>
+    <p class="hero-caption">Red desert dune drops into turquoise lagoon within a few hundred metres here — Ningaloo is one of the few reefs on Earth you can wade to from the beach. <b>Since late 2024, the water reaching it has been warm enough to bleach it.</b></p>
+  </div>
+
+  <!-- ============ MECHANISM ============ -->
+  <section class="mechanism">
+    <div class="mech-head">
+      <span class="eyebrow">The science</span>
+      <h2 class="kicker">Why coral loses its colour</h2>
+      <p class="lede">Coral tissue itself is clear. Its colour — and most of its food — comes from zooxanthellae, microscopic algae living inside it in exchange for shelter. Sustained heat breaks that partnership.</p>
+    </div>
+    <div class="mech-grid">
+      <div class="mech-card">
+        <span class="step-no">Normal conditions</span>
+        <svg class="polyp" viewBox="-6 -6 112 112"><use href="#polypIcon"/></svg>
+        <h3>Healthy</h3>
+        <p>Algae thrive inside the tissue, photosynthesising. The coral feeds, grows, and shows full colour.</p>
+      </div>
+      <div class="mech-card stage-2">
+        <span class="step-no">Weeks of heat stress</span>
+        <svg class="polyp" viewBox="-6 -6 112 112"><use href="#polypIcon"/></svg>
+        <h3>Heat‑stressed</h3>
+        <p>Sea temperature sits above the summer maximum for weeks. Photosynthesis turns toxic, and the coral starts expelling its algae.</p>
+      </div>
+      <div class="mech-card stage-3">
+        <span class="step-no">Prolonged exposure</span>
+        <svg class="polyp" viewBox="-6 -6 112 112"><use href="#polypIcon"/></svg>
+        <h3>Bleached</h3>
+        <p>Without algae, tissue turns transparent over white skeleton. Not dead yet — but starving, and unlikely to survive if the heat continues.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TIMELINE / CHART ============ -->
+  <section class="timeline">
+    <div class="tl-head">
+      <span class="eyebrow">Three heatwaves, one reef</span>
+      <h2 class="kicker">Heat has reached Ningaloo before — never quite like this</h2>
+    </div>
+
+    <div class="chart">
+      <div class="bar-row">
+        <div class="yr">2011<small>La Niña marine heatwave</small></div>
+        <div class="bar-track">
+          <div class="bar mid">Regional</div>
+          <div class="bar-note">Western Australia's first recorded mass coral bleaching, spanning 12° of latitude. At Ningaloo hotspots like Bundegi and Coral Bay, up to <b style="color:var(--bone)">80% of coral cover</b> bleached.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="yr">2012–13<small>Follow-on event</small></div>
+        <div class="bar-track">
+          <div class="bar low">Localised</div>
+          <div class="bar-note">Bundegi and the eastern Muirons bleach again; the wider reef is largely spared.</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="yr">2024–25<small>Dec – Apr marine heatwave</small></div>
+        <div class="bar-track">
+          <div class="bar high">Reef-wide</div>
+          <div class="bar-note">An unprecedented marine heatwave pushes water 3–4°C above average. High coral loss (<b style="color:var(--bone)">31–60%</b>) across northern and central Ningaloo — the most widespread bleaching ever recorded in Western Australia.</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="tl-foot"><b>Between the shocks:</b> at long-term monitoring sites, coral cover had already slipped from roughly 30–40% to under 20% between 2015 and 2018, tracking marine heatwaves and warming seas — well before the 2024–25 event hit.</p>
+  </section>
+
+  <!-- ============ SPECIES ============ -->
+  <section class="species">
+    <div class="sp-head">
+      <span class="eyebrow">Why it matters</span>
+      <h2 class="kicker">A reef that carries a lot of life</h2>
+    </div>
+    <div class="sp-grid">
+      <div class="sp-card">
+        <svg viewBox="0 0 290 60"><use href="#whaleshark" fill="var(--bone)"/></svg>
+        <h4>Whale sharks</h4>
+        <p>The world's largest fish gathers here March–July, drawn by the reef's mass coral spawning.</p>
+      </div>
+      <div class="sp-card">
+        <svg viewBox="0 0 140 70"><use href="#manta" fill="var(--bone)"/></svg>
+        <h4>Manta rays</h4>
+        <p>A resident population feeds year-round where the lagoon meets open water.</p>
+      </div>
+      <div class="sp-card">
+        <svg viewBox="-14 -6 100 70"><use href="#turtle" fill="var(--bone)"/></svg>
+        <h4>Marine turtles</h4>
+        <p>Green and loggerhead turtles nest on the same beaches the reef shelters.</p>
+      </div>
+      <div class="sp-card">
+        <svg viewBox="0 0 60 60"><use href="#coralfan" width="60" height="60" fill="var(--bone)"/></svg>
+        <h4>The reef itself</h4>
+        <p>Live coral is structural habitat. Its loss ripples through the whole food web it supports.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACTION / FOOTER ============ -->
+  <footer class="action">
+    <div>
+      <span class="eyebrow">What helps</span>
+      <h2>Small reef, big lever</h2>
+      <ol>
+        <li><span class="n">01</span><span><b>Cut greenhouse gas emissions.</b> <span class="d">It's the only lever that reduces how often, and how hot, these marine heatwaves get.</span></span></li>
+        <li><span class="n">02</span><span><b>Travel gently.</b> <span class="d">Use reef-safe mineral sunscreen, and follow no-touch, no-anchor marine park rules if you visit.</span></span></li>
+        <li><span class="n">03</span><span><b>Back the monitoring.</b> <span class="d">Citizen science and reef-watch programs along this coast mean faster warning of the next event.</span></span></li>
+      </ol>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:1rem;">
+      <div class="credit-box">
+        <div class="num">31–60%</div>
+        <div class="num-label">of coral bleached or killed across northern &amp; central Ningaloo by May 2025 — the reef's most widespread bleaching event on record.</div>
+      </div>
+      <div class="sources">
+        SOURCES — Australian Institute of Marine Science (aims.gov.au) · Conservation Council of WA · WA Dept of Biodiversity, Conservation &amp; Attractions · The Conversation (2025) · Ningaloo Atlas.<br/>
+        Poster prepared for educational use — not for navigation or scientific citation.
+      </div>
+    </div>
+  </footer>
+
+</main>
